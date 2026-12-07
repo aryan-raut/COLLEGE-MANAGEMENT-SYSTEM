@@ -1,14 +1,4 @@
 #include<stdio.h>
-struct Employee {
-    int id;
-    char name[50];
-    int dept_id;
-    char address[100];
-    char post[30];
-    int age;
-    int salary;
-    char phone[11];
-};
 struct Course {
     int course_id;
     char course_name[50];
@@ -18,26 +8,6 @@ struct Course {
 };
 struct Course courses[100];
 int coursecount=0;
-
-void clearInput() {
-    int c = getchar();
-    while (c != '\n')
-        c = getchar();
-}
-
-void readLine(char str[], int size) {
-    fgets(str, size, stdin);
-    int i = 0;
-    while(str[i] != '\0' && str[i] != '\n')
-        i++;
-    if(str[i] == '\n') 
-        str[i] = '\0';
-    else
-        clearInput();
-
-}
-
-
 int teacherExists(struct Employee *e,int count,int id)
 {
     for(int i=0;i<count;i++)
