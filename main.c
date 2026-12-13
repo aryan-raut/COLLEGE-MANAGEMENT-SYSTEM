@@ -1,8 +1,29 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <mysql/mysql.h>
 
 #define MAX_RECORDS 100
+
+MYSQL *conn;
+
+void connectDB()
+{
+    conn=mysql_init(NULL);
+    if(conn==NULL){
+        printf("mysql initialization failed\n");
+        exit(1);
+    }
+    if(mysql_real_connect(conn,"127.0.0.1","collegeuser","college123","college",3306,NULL,0)==NULL){
+        printf("connection failed:%s\n",mysql_error(conn));
+        mysql_close(conn);
+        exit(1);
+    }
+
+    printf("connected to college database successfully\n");
+}
+
+
 
 void clearInput(void)
 {
@@ -37,6 +58,12 @@ void readLine(char str[], int size)
 int main(void)
 {
     int choice;
+    connectDB();
+    
+    count=loadEmployees(e);
+    loadCourses();
+    loadStudents();
+
 
 
 
@@ -66,7 +93,7 @@ int main(void)
 
 
             case 2:
-                courseMenu();
+                courseMenu(e,count);
                 break;
 
 
@@ -82,6 +109,8 @@ int main(void)
         }
 
     }while(choice!=0);
+
+    mysql_close(conn);
 
     
 
