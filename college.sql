@@ -10,7 +10,7 @@ CREATE TABLE IF NOT EXISTS employee (
     post VARCHAR(30),
     age INT,
     salary INT,
-    phone VARCHAR(10)
+    phone VARCHAR(15)
 );
 
 -- Course table
@@ -27,7 +27,7 @@ CREATE TABLE IF NOT EXISTS course (
 CREATE TABLE IF NOT EXISTS student (
     id INT PRIMARY KEY,
     name VARCHAR(50) NOT NULL,
-    phone VARCHAR(10),
+    phone VARCHAR(15),
     year INT,
     course_id INT,
     FOREIGN KEY (course_id) REFERENCES course(id)
